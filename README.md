@@ -28,9 +28,15 @@ cd ClipoMac
 ./make-dmg.sh                 # → build/ClipoMac.dmg
 ```
 
-## Installing
-1. Double-click **ClipoMac.dmg**. A window opens with one icon: **Install ClipoMac**.
-2. Double-click it. The setup assistant opens:
+## Download & Install
+1. Download **ClipoMac.dmg** from the [Releases](https://github.com/mahmudulmashrafe/ClipoMac/releases) page.
+2. Double-click **ClipoMac.dmg**, then double-click **Install ClipoMac**.
+3. If macOS shows **"Install ClipoMac" Not Opened**:
+   - Click **Done** on the popup.
+   - Open **System Settings → Privacy & Security** and scroll down to **Security**.
+   - Click **Open Anyway** next to *"Install ClipoMac" was blocked*, then confirm with your Mac password or Touch ID.
+
+The setup assistant will guide you through:
    - **Introduction**: what ClipoMac does, the version, and the developer (Mahmudul Mashrafe)
    - **Location & Options**: where to install the app (/Applications or ~/Applications), where to keep the encrypted history, and options (open at login, save images, skip passwords)
    - **Installation**: copies the app and creates the vault folder

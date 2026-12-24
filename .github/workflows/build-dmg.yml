@@ -10,13 +10,14 @@ permissions:
 jobs:
   dmg:
     runs-on: macos-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
       - name: Build universal app and DMG
         run: |
           chmod +x build.sh make-dmg.sh
-          UNIVERSAL=1 ./make-dmg.sh
+          ADHOC=1 UNIVERSAL=1 ./make-dmg.sh
 
       - uses: actions/upload-artifact@v4
         with:

@@ -40,6 +40,9 @@ cp Resources/AppIcon.icns "$MOUNT/.VolumeIcon.icns"
 SetFile -c icnC "$MOUNT/.VolumeIcon.icns" 2>/dev/null || true
 SetFile -a C "$MOUNT" 2>/dev/null || true
 
+if [[ "${CI:-}" == "true" ]]; then
+    echo "▸ Skipping Finder window styling in CI"
+else
 echo "▸ Styling the Finder window (macOS may ask to let Terminal control Finder — click OK)"
 osascript <<EOF || echo "  ⚠ Couldn't style the window. The .dmg still works, it just looks plain."
 tell application "Finder"
@@ -61,6 +64,7 @@ tell application "Finder"
     end tell
 end tell
 EOF
+fi
 
 sync
 hdiutil detach "$DEVICE" -quiet || hdiutil detach "$DEVICE" -force -quiet

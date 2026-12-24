@@ -36,6 +36,8 @@ cd ClipoMac
    - Open **System Settings → Privacy & Security** and scroll down to **Security**.
    - Click **Open Anyway** next to *"Install ClipoMac" was blocked*, then confirm with your Mac password or Touch ID.
 
+   ![How to open Install ClipoMac via System Settings](Design/gatekeeper-open-anyway.png)
+
 The setup assistant will guide you through:
    - **Introduction**: what ClipoMac does, the version, and the developer (Mahmudul Mashrafe)
    - **Location & Options**: where to install the app (/Applications or ~/Applications), where to keep the encrypted history, and options (open at login, save images, skip passwords)

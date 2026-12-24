@@ -105,7 +105,21 @@ enum Installer {
             try fm.trashItem(at: destination, resultingItemURL: nil)
         }
         try fm.copyItem(at: currentURL, to: destination)
+        clearQuarantine(at: destination)
         return destination
+    }
+
+    /// Clears the inherited download quarantine flag from the installed copy so
+    /// Gatekeeper does not prompt a second time after the user already approved
+    /// "Install ClipoMac".
+    private static func clearQuarantine(at url: URL) {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/usr/bin/xattr")
+        task.arguments = ["-dr", "com.apple.quarantine", url.path]
+        task.standardOutput = FileHandle.nullDevice
+        task.standardError = FileHandle.nullDevice
+        try? task.run()
+        task.waitUntilExit()
     }
 
     static func describe(_ error: Error) -> String {

@@ -1,6 +1,6 @@
 # ClipoMac
 
-> **Formerly ClipVault.** Installing ClipoMac carries over your clips, vault folder and settings, and moves the old ClipVault app to the Trash.
+> Installing ClipoMac carries over your clips, vault folder and settings, and moves the old ClipVault app to the Trash.
 
 A small, native macOS menu bar app that keeps your clipboard history encrypted on disk.
 
